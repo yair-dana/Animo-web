@@ -1,3 +1,4 @@
+// QA pr54255
 import React, { Suspense } from 'react';
 import SmoothScroll from 'smooth-scroll';
 import { Navigation } from './components/HomePage/Navigation';
