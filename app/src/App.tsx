@@ -1,4 +1,4 @@
-// QA pr54255
+// QA pr54255 v2
 import React, { Suspense } from 'react';
 import SmoothScroll from 'smooth-scroll';
 import { Navigation } from './components/HomePage/Navigation';
