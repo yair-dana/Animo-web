@@ -15,7 +15,7 @@ type NavigationBarProps = {
 const NavigationBar = (props: NavigationBarProps) => {
   const navigateForLoggedIn = <>
     {!props.alreadyDidQuiz &&
-     <li><Link to="/personalquiz" style={{ color: 'blue' }}>Personal Quiz</Link></li>}
+     <li><Link to="/personalquiz" style={{ color: 'var(--accent-text)' }}>Personal Quiz</Link></li>}
     <li><Link to="/analyze">Emotional Analysis</Link></li>
   </>;
 

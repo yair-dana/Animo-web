@@ -1,3 +1,35 @@
+:root {
+	--accent: #facc15;
+	--accent-hover: #eab308;
+	--accent-active: #dca20a;
+	--accent-ink: #2b2108;
+	--accent-text: #854d0e;
+}
+
+.btn-primary,
+.btn-primary.disabled:is(:hover, :focus, .focus),
+.btn-primary[disabled]:is(:hover, :focus, .focus),
+fieldset[disabled] .btn-primary:is(:hover, :focus, .focus) {
+	color: var(--accent-ink);
+	background-color: var(--accent);
+	border-color: var(--accent-text);
+}
+.btn-primary:is(:hover, :focus, .focus, :active, .active),
+.open > .dropdown-toggle.btn-primary {
+	background-color: var(--accent-hover);
+	color: var(--accent-ink);
+	border-color: var(--accent-text);
+}
+.btn-primary:is(:active, .active):is(:hover, :focus, .focus),
+.open > .dropdown-toggle.btn-primary:is(:hover, :focus, .focus) {
+	background-color: var(--accent-active);
+	color: var(--accent-ink);
+	border-color: var(--accent-text);
+}
+.btn-primary .badge {
+	color: var(--accent-text);
+}
+
 body, html {
 	font-family: 'Open Sans', sans-serif;
 	text-rendering: optimizeLegibility !important;
@@ -40,12 +72,12 @@ p.intro {
 	line-height: 24px;
 }
 a {
-	color: #608dfd;
+	color: var(--accent-text);
 	font-weight: 400;
 }
 a:hover, a:focus {
 	text-decoration: none;
-	color: #608dfd;
+	color: var(--accent-text);
 }
 ul, ol {
 	list-style: none;
@@ -98,7 +130,7 @@ hr {
 	bottom: -1px;
 	width: 0;
 	height: 2px;
-	background: linear-gradient(to right, #6372ff 0%, #5ca9fb 100%);
+	background: linear-gradient(to right, var(--accent-hover) 0%, var(--accent) 100%);
 	content: "";
 	transition: width 0.2s;
 }
@@ -115,7 +147,7 @@ hr {
 	bottom: -1px !important;
 	width: 100% !important;
 	height: 2px !important;
-	background: linear-gradient(to right, #6372ff 0%, #5ca9fb 100%) !important;
+	background: linear-gradient(to right, var(--accent-hover) 0%, var(--accent) 100%) !important;
 	content: "" !important;
 	transition: width 0.2s !important;
 }
@@ -124,10 +156,10 @@ hr {
 }
 .navbar-default .navbar-toggle:hover, .navbar-default .navbar-toggle:focus {
 	background-color: #fff;
-	border-color: #608dfd;
+	border-color: var(--accent-text);
 }
 .navbar-default .navbar-toggle:hover>.icon-bar {
-	background-color: #608dfd;
+	background-color: var(--accent);
 }
 .section-title {
 	margin-bottom: 70px;
@@ -141,7 +173,7 @@ hr {
 .section-title h2::after {
 	position: absolute;
 	content: "";
-	background: linear-gradient(to right, #5ca9fb 0%, #6372ff 100%);
+	background: linear-gradient(to right, var(--accent) 0%, var(--accent-hover) 100%);
 	height: 4px;
 	width: 60px;
 	bottom: 0;
@@ -154,9 +186,9 @@ hr {
 .btn-custom {
 	font-family: 'Raleway', sans-serif;
 	text-transform: uppercase;
-	color: #fff;
-	background-color: #5ca9fb;
-	background-image: linear-gradient(to right, #5ca9fb 0%, #6372ff 100%);
+	color: var(--accent-ink);
+	background-color: var(--accent);
+	background-image: linear-gradient(to right, var(--accent) 0%, var(--accent-hover) 100%);
 	padding: 14px 34px;
 	letter-spacing: 1px;
 	margin: 0;
@@ -167,9 +199,9 @@ hr {
 	border: 0;
 }
 .btn-custom:hover, .btn-custom:focus, .btn-custom.focus, .btn-custom:active, .btn-custom.active {
-	color: #fff;
+	color: var(--accent-ink);
 	background-image: none;
-	background-color: #6372ff;
+	background-color: var(--accent-hover);
 }
 .btn:active, .btn.active {
 	background-image: none;
@@ -180,6 +212,10 @@ hr {
 a:focus, .btn:focus, .btn:active:focus, .btn.active:focus, .btn.focus, .btn:active.focus, .btn.active.focus {
 	outline: none;
 	outline-offset: none;
+}
+.btn.btn-primary:focus-visible {
+	outline: 2px solid var(--accent-text);
+	outline-offset: 2px;
 }
 /* Header Section */
 .intro {
@@ -207,7 +243,7 @@ a:focus, .btn:focus, .btn:active:focus, .btn.active:focus, .btn.focus, .btn:acti
 }
 .intro h1 span {
 	font-weight: 800;
-	color: #5ca9fb;
+	color: var(--accent-text);
 }
 .intro p {
 	color: #fff;
@@ -236,7 +272,7 @@ header .intro-text {
 	height: 100px;
 	padding: 30px 0;
 	border-radius: 50%;
-	background: linear-gradient(to right, #6372ff 0%, #5ca9fb 100%);
+	background: linear-gradient(to right, var(--accent-hover) 0%, var(--accent) 100%);
 	box-shadow: 10px 10px 10px rgba(0,0,0,.05);
 }
 /* About Section */
@@ -255,7 +291,7 @@ header .intro-text {
 #about h2::after {
 	position: absolute;
 	content: "";
-	background: linear-gradient(to right, #5ca9fb 0%, #6372ff 100%);
+	background: linear-gradient(to right, var(--accent) 0%, var(--accent-hover) 100%);
 	height: 4px;
 	width: 60px;
 	bottom: 0;
@@ -270,7 +306,7 @@ header .intro-text {
 #about .about-text li:before {
 	content: '\f00c';
 	font-family: 'FontAwesome';
-	color: #5ca9fb;
+	color: var(--accent-text);
 	font-size: 11px;
 	font-weight: 300;
 	padding-right: 8px;
@@ -289,19 +325,19 @@ header .intro-text {
 /* Services Section */
 #services {
 	padding: 100px 0;
-	background: linear-gradient(to right, #6372ff 0%, #5ca9fb 100%);
-	color: #fff;
+	background: linear-gradient(to right, var(--accent-hover) 0%, var(--accent) 100%);
+	color: var(--accent-ink);
 }
 #services .service-desc {
 	margin: 10px 10px 20px;
 }
 #services h2 {
-	color: #fff;
+	color: var(--accent-ink);
 }
 #services .section-title h2::after {
 	position: absolute;
 	content: "";
-	background: rgba(255,255,255,.3);
+	background: var(--accent-text);
 	height: 4px;
 	width: 60px;
 	bottom: 0;
@@ -313,18 +349,18 @@ header .intro-text {
 	width: 120px;
 	height: 120px;
 	padding: 40px 0;
-	background: linear-gradient(to right, #6372ff 0%, #5ca9fb 100%);
+	background: linear-gradient(to right, var(--accent-hover) 0%, var(--accent) 100%);
 	border-radius: 50%;
-	color: #fff;
+	color: var(--accent-ink);
 	box-shadow: 10px 10px 10px rgba(0,0,0,.05);
 }
 #services h3 {
 	font-weight: 500;
 	padding: 5px 0;
-	color: #fff;
+	color: var(--accent-ink);
 }
 #services p {
-	color: rgba(255,255,255,.75);
+	color: var(--accent-ink);
 }
 #services .service-desc {
 	margin-bottom: 40px;
@@ -346,8 +382,8 @@ header .intro-text {
 	position: absolute;
 	text-align: center;
 	margin: 0 auto;
-	color: #fff;
-	background: linear-gradient(to right, rgba(99,114,255,0.8) 0%, rgba(92,169,251,0.8) 100%);
+	color: var(--accent-ink);
+	background: linear-gradient(to right, color-mix(in srgb, var(--accent-hover) 80%, transparent) 0%, color-mix(in srgb, var(--accent) 80%, transparent) 100%);
 	padding: 30% 0 0 0;
 	height: 100%;
 	width: 100%;
@@ -356,7 +392,7 @@ header .intro-text {
 }
 .hover-bg .hover-text>h4 {
 	opacity: 0;
-	color: #fff;
+	color: var(--accent-ink);
 	-webkit-transform: translateY(100%);
 	transform: translateY(100%);
 	transition: all 0.3s;
@@ -443,8 +479,8 @@ i {
 /* Contact Section */
 #contact {
 	padding: 100px 0 60px 0;
-	background: linear-gradient(to right, #6372ff 0%, #5ca9fb 100%);
-	color: rgba(255,255,255,.75);
+	background: linear-gradient(to right, var(--accent-hover) 0%, var(--accent) 100%);
+	color: var(--accent-ink);
 }
 #contact .section-title {
 	margin-bottom: 40px;
@@ -453,7 +489,7 @@ i {
 	font-size: 16px;
 }
 #contact h2 {
-	color: #fff;
+	color: var(--accent-ink);
 	margin-top: 10px;
 	margin-bottom: 15px;
 	padding-bottom: 15px;
@@ -461,14 +497,14 @@ i {
 #contact .section-title h2::after {
 	position: absolute;
 	content: "";
-	background: rgba(255,255,255,.3);
+	background: var(--accent-text);
 	height: 4px;
 	width: 60px;
 	bottom: 0;
 	left: 30px;
 }
 #contact h3 {
-	color: #fff;
+	color: var(--accent-ink);
 	margin-top: 80px;
 	margin-bottom: 25px;
 	padding-bottom: 20px;
@@ -482,12 +518,13 @@ i {
 	text-align: left;
 }
 #contact .btn-custom {
+	color: var(--accent-ink);
 	margin: 30px 0;
 	background: transparent;
-	border: 2px solid #fff;
+	border: 2px solid var(--accent-ink);
 }
 #contact .btn-custom:hover {
-	color: #1f386e;
+	color: var(--accent-text);
 	background: #fff;
 }
 label {
@@ -535,7 +572,7 @@ color: #777;
 	margin: 20px 0;
 }
 #contact .contact-item span {
-	color: rgba(255,255,255,1);
+	color: var(--accent-ink);
 	margin-bottom: 10px;
 	display: block;
 }
@@ -557,13 +594,13 @@ color: #777;
 	width: 48px;
 	height: 48px;
 	padding: 12px 0;
-	border: 2px solid #fff;
-	color: #fff;
+	border: 2px solid var(--accent-ink);
+	color: var(--accent-ink);
 	border-radius: 50%;
 	transition: all 0.3s;
 }
 #contact .social i.fa:hover {
-	color: #608dfd;
+	color: var(--accent-text);
 	background: #fff;
 }
 /* Footer Section*/
@@ -576,10 +613,10 @@ color: #777;
 	font-size: 14px;
 }
 #footer a {
-	color: #608dfd;
+	color: var(--accent-text);
 }
 #footer a:hover {
-	border-bottom: 2px solid #608dfd;
+	border-bottom: 2px solid var(--accent-text);
 }
 
 @media (max-width: 768px) {
