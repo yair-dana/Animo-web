@@ -1,9 +1,9 @@
 :root {
-	--accent: #facc15;
-	--accent-hover: #eab308;
-	--accent-active: #dca20a;
-	--accent-ink: #2b2108;
-	--accent-text: #854d0e;
+	--accent: #ff9138;
+	--accent-hover: #f97316;
+	--accent-active: #e96810;
+	--accent-ink: #261307;
+	--accent-text: #b44208;
 }
 
 .btn-primary,
